@@ -1,0 +1,31 @@
+[
+  {
+    "company": "Konica Minolta Business Solutions",
+    "location": "Ramsey, NJ",
+    "role": "Data Analyst Intern",
+    "start": "June 2026",
+    "end": "Present",
+    "bullets": [
+      "Built data models, dashboards, and reports in Looker to enable data-driven decision-making across cross-functional teams.",
+      "Partnered with data engineers and analysts to translate business requirements into actionable data solutions.",
+      "Used SQL and data engineering principles to analyze pipelines and validate a single source of truth.",
+      "Wrote data documentation and end-user guides to streamline analytics workflows.",
+      "Reorganized an 800-page Confluence space in one week using an AI-driven workflow (Claude in VS Code + Confluence Rovo AI + the Confluence API), eliminating 5-10 minutes of daily documentation searching for a 15+ person team.",
+      "Independently designed a dashboard tracking software update vulnerabilities across 4,800+ machines nationwide for the Service Intelligence team.",
+      "Built a working AI prototype (Python + Claude) that detects usage spikes in equipment data and auto-generates sales-ready lead cards — recognized internally as a model example of AI-driven problem solving."
+    ]
+  },
+  {
+    "company": "UNH Sports Analytics Lab",
+    "location": "Durham, NH",
+    "role": "Data Analyst",
+    "start": "August 2025",
+    "end": "Present",
+    "bullets": [
+      "Analyzed 100,000+ ticketing and attendance records to identify fan behavior trends and engagement drivers.",
+      "Designed data visualizations and performance dashboards for athletic department leadership.",
+      "Presented analytical findings to stakeholders with recommendations to increase fan engagement and optimize marketing.",
+      "Applied statistical analysis, data cleaning, and BI techniques to support evidence-based decisions."
+    ]
+  }
+]

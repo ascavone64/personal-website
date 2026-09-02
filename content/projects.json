@@ -1,0 +1,30 @@
+[
+  {
+    "name": "AI-Driven Confluence Reorganization",
+    "description": "Reorganized an 800-page Confluence space with zero prior structure in one week, using Claude (in VS Code) alongside Confluence Rovo AI and the Confluence API to automatically classify and sort pages into a defined folder structure.",
+    "impact": "Eliminated 5-10 minutes of daily documentation searching for a 15+ person team; achieved highly accurate automated classification with minimal manual correction.",
+    "tags": ["Claude", "AI Workflow Automation", "Confluence API", "Documentation"],
+    "link": null
+  },
+  {
+    "name": "AI Sales Alert Prototype",
+    "description": "Conceived and built a working prototype (Python + Claude in VS Code) that monitors backend equipment data for usage spikes and auto-generates sales-ready lead cards — customer/account details, machine info, a custom talking-points script, and an upgrade recommendation.",
+    "impact": "Presented to the internal team and manager as a model example of AI-driven work solving real business problems; slated to present to broader management.",
+    "tags": ["Python", "Claude", "Sales Intelligence", "Prototyping"],
+    "link": null
+  },
+  {
+    "name": "Fleet Vulnerability Dashboard",
+    "description": "Independently designed and built a Looker dashboard tracking software update vulnerabilities across a fleet of 4,800+ machines nationwide.",
+    "impact": "Used by the Service Intelligence team for proactive risk management; built while resolving ~10 Looker support tickets during platform ramp-up.",
+    "tags": ["Looker", "SQL", "BI Dashboarding"],
+    "link": null
+  },
+  {
+    "name": "Fan Engagement Analytics",
+    "description": "Analyzed 100,000+ ticketing and attendance records for the UNH Sports Analytics Lab to identify fan behavior trends and engagement drivers, then built dashboards to communicate insights to athletic department leadership.",
+    "impact": "Recommendations informed strategies to increase fan engagement and optimize marketing efforts.",
+    "tags": ["SQL", "Data Visualization", "Statistical Analysis"],
+    "link": null
+  }
+]
