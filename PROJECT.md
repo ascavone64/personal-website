@@ -122,21 +122,24 @@ Working through these in order. Check off as completed; each step should leave t
 - [x] **Step 5 — Resume asset.** Confirmed `Alexander Scavone Resume (37).pdf` in Downloads matches what was sent in chat; copied to `public/resume.pdf`, wired to Nav/Hero/Skills download buttons.
 - [x] **Step 6 — Chatbot backend.** `src/app/api/chat/route.ts` — Claude Haiku 4.5, system prompt built from `content/about-me.md` with `cache_control: ephemeral`, per-IP in-memory rate limit (`src/lib/rateLimit.ts`, 30 req/hr — see its doc comment on serverless limitations), `max_tokens` capped at 500, streaming response.
 - [x] **Step 7 — Chatbot UI.** `src/components/ChatWidget.tsx` — floating launcher, streams tokens in as they arrive, starter prompts, error state. Hero's "Ask about me" button opens it too.
-- [ ] **Step 8 — Local QA.** Type-check passed; lint/build running. Still need: a real `ANTHROPIC_API_KEY` in `.env.local` to test the chatbot locally, then a full click-through in the browser.
+- [x] **Step 8 — Local QA.** Type-check, lint, and production build all pass. Verified visually with a scripted Playwright pass (desktop + mobile viewports, chat widget open/send flow) — no console errors, all sections render as designed. The one bug it caught (a lint rule flagging mutation of a streaming-response accumulator in `ChatWidget.tsx`) was fixed. Still can't test real chatbot answers — `ANTHROPIC_API_KEY` in `.env.local` is empty, see Open Items.
 - [ ] **Step 9 — Deploy.** Push to GitHub, connect to Vercel, set `ANTHROPIC_API_KEY` env var, confirm production build works.
 - [ ] **Step 10 — Domain.** Buy chosen domain, point DNS at Vercel, verify HTTPS.
 - [ ] **Step 11 — Iterate.** Add GitHub link once it exists, swap in real headshot, tune copy, add more projects.
 
+## Environment Notes
+
+This machine had neither Node.js nor Git installed at project start — both were installed via `winget` during Step 1/8 (`OpenJS.NodeJS.LTS` → Node 24.19.0, `Git.Git` → 2.55.0). Local git identity was set to `Alexander Scavone` / `ascavone64@gmail.com` (change with `git config --global user.email` if you'd rather use your school address or a GitHub-specific one before pushing anywhere public).
+
 ## Open Items — Need From You
 
-- [ ] **Resume PDF file path** — I only received the resume as a chat attachment, not a file on disk. Tell me where it lives locally (e.g. Downloads folder) so I can copy it into `public/resume.pdf`, or drag/save it into the project folder yourself.
-- [ ] **Public contact info** — use `as2446@usnh.edu`, `ascavone64@gmail.com`, both, or a contact form instead of a raw email? Phone number: public or resume-only (recommend resume-only)?
-- [ ] **Headshot/photo** — have one to use now, or start with a placeholder/no-photo hero for the first pass?
-- [ ] **Domain decision** — go with `alexscavone.com`, another option above, or hold off until the site's built?
+- [ ] **`ANTHROPIC_API_KEY`** — `.env.local` has an empty placeholder. Get a key from [console.anthropic.com](https://console.anthropic.com) (API Keys section) and paste it into `.env.local` as `ANTHROPIC_API_KEY=sk-ant-...` so we can actually test the chatbot's answers locally. This also needs to be set as an env var on Vercel at deploy time (Step 9).
+- [ ] **Public contact info** — currently using `as2446@usnh.edu` as the public "Email me" link (your school address). Prefer `ascavone64@gmail.com` instead, both, or a contact form? Phone number is not shown on the site (resume-only), confirm that's right.
+- [ ] **Headshot/photo** — hero is currently text-only. Send a photo whenever it's ready and I'll add it.
+- [ ] **Domain decision** — go with `alexscavone.com`, another option from the shortlist above, or hold off until you've seen the live site?
+- [ ] **GitHub account** — needed before Step 9 (Vercel deploys from a GitHub repo). Let me know your GitHub username/handle once you've made one, or if you'd rather deploy straight from the CLI without GitHub for now.
 - [ ] Anything else you wanted pulled from claude.ai's memory — since I can't reach that from here, paste it directly and I'll add it to the content section above.
-
-Everything else (bio angle, work history, skills, chatbot content) is filled in above and enough to start building — say the word and I'll kick off Step 1.
 
 ## Status
 
-Project kicked off 2026-09-02. Content gathered from resume + internship highlights doc. Ready to scaffold once the Open Items above are answered (or you say to proceed with placeholders).
+Steps 1-8 done: project scaffolded, content written, dark bold-and-modern design built, chatbot backend + UI wired up, verified visually with no console errors (desktop + mobile), committed to a local git repo. Blocked on an Anthropic API key to verify real chatbot answers before deploying. Next: get the key, do a real Q&A test pass, then move to Step 9 (deploy).
