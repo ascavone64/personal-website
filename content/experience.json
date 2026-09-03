@@ -4,13 +4,13 @@
     "location": "Ramsey, NJ",
     "role": "Data Analyst Intern",
     "start": "June 2026",
-    "end": "Present",
-    "summary": "Building dashboards and reports in Looker, and finding places where AI can take work off people's plates.",
+    "end": "August 2026",
+    "summary": "Built dashboards and reports in Looker, and looked for places where AI could take work off people's plates.",
     "bullets": [
-      "Built data models, dashboards, and reports in Looker for teams across the company.",
-      "Used SQL to trace data pipelines and confirm numbers matched a single source of truth.",
-      "Reorganized an 800-page Confluence space in one week using Claude and the Confluence API — cut 5-10 minutes of daily searching for a 15+ person team.",
-      "Built a Looker dashboard tracking update vulnerabilities across 4,800+ machines, now used by the Service Intelligence team."
+      "Reorganized an 800+ page Confluence space with zero prior structure in one week using Claude, Rovo AI, and the Confluence API to auto-classify and sort content — saving the team 5-10 minutes a day in document search.",
+      "Built a Looker dashboard tracking vulnerability status across 4,800+ machines nationwide, giving stakeholders real-time visibility into fleet-wide risk.",
+      "Prototyped an AI layer that flags usage spikes in equipment data and auto-generates sales-ready lead cards, presented to senior management at the final internship presentation.",
+      "Built data models and reports in Looker, and used SQL to trace pipelines and confirm numbers matched a single source of truth."
     ]
   },
   {
@@ -21,9 +21,10 @@
     "end": "Present",
     "summary": "Digging through ticketing data to figure out what actually gets students in the seats.",
     "bullets": [
-      "Analyzed 100,000+ ticketing and attendance records to find what drives turnout.",
-      "Built dashboards and visualizations for athletic department leadership.",
-      "Presented findings to stakeholders with recommendations on marketing and fan engagement."
+      "Analyzed 100,000+ ticketing and attendance records to identify fan behavior trends and attendance drivers.",
+      "Designed data visualizations and performance dashboards for athletic department leadership.",
+      "Presented findings to stakeholders and recommended strategies to increase fan engagement and optimize marketing.",
+      "Applied statistical analysis, data cleaning, and business intelligence techniques to support evidence-based decisions."
     ]
   }
 ]

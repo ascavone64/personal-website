@@ -1,18 +1,26 @@
 [
   {
-    "category": "Data & Analytics",
-    "items": ["SQL", "Excel", "Looker", "Statistical Analysis", "Data Cleaning"]
+    "category": "Programming & Data",
+    "items": ["Python (Pandas)", "SQL", "dbt", "LookML", "Git"]
   },
   {
-    "category": "AI Tools",
-    "items": ["Claude", "Python prototyping", "Workflow automation", "Prompt writing"]
+    "category": "Databases",
+    "items": ["MySQL", "BigQuery", "SQLite", "Supabase"]
   },
   {
-    "category": "Business",
-    "items": ["Sports analytics", "Consumer behavior", "Process improvement", "Requirements gathering"]
+    "category": "BI & Analytics",
+    "items": ["Looker", "Excel", "Data visualization", "Statistical analysis", "Data cleaning"]
   },
   {
-    "category": "Working With People",
-    "items": ["Presenting to stakeholders", "Cross-team collaboration", "Documentation", "Learning tools fast"]
+    "category": "AI",
+    "items": ["Claude", "AI workflow automation", "Prototyping with Python + LLMs", "Prompt writing"]
+  },
+  {
+    "category": "Business & Domain",
+    "items": ["Business process improvement", "Sports analytics", "Consumer & fan behavior analysis"]
+  },
+  {
+    "category": "Professional",
+    "items": ["Insight storytelling", "Cross-functional collaboration", "Rapid technical onboarding"]
   }
 ]

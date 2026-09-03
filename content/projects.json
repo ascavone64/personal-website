@@ -3,14 +3,14 @@
     "name": "AI Sales Alert Prototype",
     "featured": true,
     "description": "A working prototype that watches equipment usage data for spikes, then writes the sales team a lead card — account details, machine info, talking points, and an upgrade to suggest.",
-    "impact": "Presented to my team and manager as an example of AI solving a real business problem. Scheduled to present to broader management.",
+    "impact": "Presented to senior management at my final internship presentation as an example of AI solving a real business problem.",
     "tags": ["Python", "Claude", "Sales Intelligence"],
     "link": null
   },
   {
-    "name": "800-Page Confluence Cleanup",
+    "name": "800+ Page Confluence Cleanup",
     "featured": false,
-    "description": "A documentation space with no structure at all. I used Claude with the Confluence API to sort and file every page in about a week.",
+    "description": "A documentation space with no structure at all. I used Claude, Rovo AI, and the Confluence API to auto-classify and file every page in about a week.",
     "impact": "Saved a 15+ person team 5-10 minutes of searching a day.",
     "tags": ["Claude", "Confluence API", "Automation"],
     "link": null

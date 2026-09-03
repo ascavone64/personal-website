@@ -12,7 +12,7 @@
   "resumeUrl": "/resume.pdf",
   "about": [
     "I study Information Systems & Business Analytics at UNH. Most of my time goes to data — cleaning it, querying it, and turning it into dashboards people actually open.",
-    "The part I care about most is AI. At my Konica Minolta internship I used Claude to reorganize an 800-page documentation space in a week, and built a prototype that turns equipment data into sales leads. Both started as side ideas. Both got used."
+    "The part I care about most is AI. At my Konica Minolta internship I used Claude to reorganize an 800+ page documentation space in a week, and built a prototype that turns equipment data into sales leads. Both started as side ideas. Both got used."
   ],
   "quickFacts": [
     { "label": "School", "value": "University of New Hampshire" },

@@ -42,7 +42,9 @@ nothing else needs to change.
 
 ## Work experience
 
-### Konica Minolta Business Solutions — Data Analyst Intern (from June 2026, Ramsey, NJ)
+### Konica Minolta Business Solutions — Data Analyst Intern (June 2026 – August 2026, Ramsey, NJ)
+
+This was a completed summer internship, not an ongoing role.
 
 Day-to-day work:
 
@@ -70,10 +72,10 @@ using Python scripts plus Claude in VS Code, that detects those spikes and
 automatically generates a sales-ready lead card containing customer and account
 details, machine information, a custom talking-points script, and a linked
 upgrade recommendation. The goal was faster sales response, more consistent
-customer messaging, and less manual research for the sales team. He presented it
-to his team and manager, who called it a model example of AI-driven work solving
-a real business problem, and it was scheduled to be presented to broader
-management.
+customer messaging, and less manual research for the sales team. His team and
+manager called it a model example of AI-driven work solving a real business
+problem, and he presented it to senior management at his final internship
+presentation.
 
 **Looker dashboards.** Alex had no Looker experience before this internship.
 During ramp-up he resolved roughly 10 Looker support tickets while still
@@ -129,13 +131,17 @@ better way to present himself to recruiters.
 ## Technical skills, and how deep each one goes
 
 - **SQL.** Comfortable reading, understanding, and writing queries — joins,
-  aggregations, and pipeline validation. He used SQL daily at Konica Minolta.
-  He's still building deeper fluency and often uses AI tools to write and debug
-  more complex queries faster, the same way he approaches other technical work.
-- **Excel.** Very comfortable. Dashboards, pivot tables, and modeling, used at
-  both roles.
-- **Looker.** Built dashboards and data models and resolved support tickets.
-  Learned it on the job during the Konica Minolta internship.
+  aggregations, and pipeline validation. He used SQL daily during the Konica
+  Minolta internship. He's still building deeper fluency and often uses AI tools
+  to write and debug more complex queries faster, the same way he approaches
+  other technical work.
+- **Databases.** MySQL, BigQuery, SQLite, and Supabase.
+- **Excel.** Very comfortable. PivotTables, lookup functions, dashboards, and
+  modeling, used at both roles.
+- **Looker and LookML.** Built dashboards and LookML data models and resolved
+  support tickets. Learned it on the job during the Konica Minolta internship.
+- **dbt.** Used for data transformation work.
+- **Git.** Version control.
 - **Python.** Has used pandas and completed two Python-for-business courses that
   involved analyzing restaurant data, beer sales data, and financial data using
   Google notebooks and pandas. Also used Python for the AI Sales Alert
@@ -188,7 +194,7 @@ local businesses like restaurants, coffee shops, and local food spots, and leads
 a small committee. Some individual fundraisers brought in around $300 each.
 
 **Outside of school.** Alex skis (he owns his own skis and is comfortable doing
-basic equipment maintenance) and runs, having completed marathons. He follows
+basic equipment maintenance). He follows
 and plays hockey, basketball, football, and pickleball, and has a growing
 interest in golf analytics. He's also hands-on mechanically — he owns a 1988
 Yamaha Razz moped and a 2018 Ford EcoSport, and likes doing his own repairs and
@@ -199,7 +205,11 @@ small DIY and mechanical projects when it's reasonable to.
 - **Does he have Excel experience?** Yes — dashboards, pivot tables, and
   modeling at both roles. He's very comfortable with it.
 - **Does he know SQL?** Yes — joins, aggregations, and pipeline validation, used
-  daily at Konica Minolta.
+  daily during the Konica Minolta internship. He's worked with MySQL, BigQuery,
+  SQLite, and Supabase.
+- **Is he working right now?** His Konica Minolta internship ran June to August
+  2026 and is finished. He continues as a data analyst with the UNH Sports
+  Analytics Lab during the school year, alongside classes.
 - **Does he have real AI experience?** Yes, and it's build experience rather than
   coursework. See the Confluence reorganization, the AI Sales Alert prototype,
   and this website.
