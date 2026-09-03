@@ -1,18 +1,18 @@
 [
   {
     "category": "Data & Analytics",
-    "items": ["SQL", "Excel (dashboards, pivot tables, modeling)", "Looker (BI reporting)", "Statistical Analysis", "Data Cleaning"]
+    "items": ["SQL", "Excel", "Looker", "Statistical Analysis", "Data Cleaning"]
   },
   {
-    "category": "Applied AI",
-    "items": ["Claude (VS Code integration)", "AI workflow automation", "Prototyping with Python + LLMs", "Prompt engineering"]
+    "category": "AI Tools",
+    "items": ["Claude", "Python prototyping", "Workflow automation", "Prompt writing"]
   },
   {
-    "category": "Business & Analytics Concepts",
-    "items": ["Sports analytics frameworks", "Fan engagement tracking", "Consumer behavior analysis", "Business process improvement"]
+    "category": "Business",
+    "items": ["Sports analytics", "Consumer behavior", "Process improvement", "Requirements gathering"]
   },
   {
-    "category": "Professional",
-    "items": ["Insight storytelling", "Cross-functional collaboration", "Written & verbal communication", "Rapid technical onboarding"]
+    "category": "Working With People",
+    "items": ["Presenting to stakeholders", "Cross-team collaboration", "Documentation", "Learning tools fast"]
   }
 ]

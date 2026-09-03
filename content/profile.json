@@ -1,13 +1,25 @@
 {
   "name": "Alexander Scavone",
   "shortName": "Alex",
-  "title": "Information Systems & Business Analytics Student",
-  "tagline": "Turning data into decisions — and using AI to stay ahead of a field that moves faster every semester.",
+  "title": "Business Analytics Student",
+  "eyebrow": "Durham, NH · Class of 2027",
+  "tagline": "I work with data — SQL, Excel, Looker — and I build small AI tools that people at work actually use.",
+  "photo": "/headshot.jpg",
   "location": "Durham, NH",
   "email": "as2446@usnh.edu",
   "linkedin": "https://www.linkedin.com/in/alex-scavone/",
   "github": null,
   "resumeUrl": "/resume.pdf",
+  "about": [
+    "I study Information Systems & Business Analytics at UNH. Most of my time goes to data — cleaning it, querying it, and turning it into dashboards people actually open.",
+    "The part I care about most is AI. At my Konica Minolta internship I used Claude to reorganize an 800-page documentation space in a week, and built a prototype that turns equipment data into sales leads. Both started as side ideas. Both got used."
+  ],
+  "quickFacts": [
+    { "label": "School", "value": "University of New Hampshire" },
+    { "label": "Program", "value": "Information Systems & Business Analytics" },
+    { "label": "Graduating", "value": "May 2027" },
+    { "label": "GPA", "value": "3.7 · Dean's List" }
+  ],
   "education": {
     "school": "University of New Hampshire, Paul College of Business and Economics",
     "degree": "B.S. Business Administration — Information Systems & Business Analytics",

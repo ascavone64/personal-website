@@ -1,73 +1,65 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowDown, Download, ExternalLink, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import profile from "@content/profile.json";
-import { openChat } from "@/lib/chatEvents";
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+
   return (
     <section
       id="top"
-      className="relative flex min-h-[92vh] flex-col justify-center overflow-hidden px-6"
+      ref={ref}
+      className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-14 pt-16 md:grid-cols-12 md:gap-10 md:pb-16 md:pt-24"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full opacity-25 blur-[120px]"
-        style={{
-          background:
-            "radial-gradient(circle, var(--accent-violet) 0%, var(--accent-cyan) 45%, transparent 70%)",
-        }}
-      />
-
-      <div className="mx-auto w-full max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
+      <div className="md:col-span-7">
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-surface-border bg-surface px-4 py-1.5 text-xs text-muted"
+          transition={{ duration: 0.6, ease }}
+          className="text-xs font-semibold uppercase tracking-[0.18em] text-brand"
         >
-          <Sparkles size={14} className="text-accent-cyan" />
-          Ask the chatbot below anything about my background
-        </motion.div>
+          {profile.eyebrow}
+        </motion.p>
 
         <motion.h1
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
+          transition={{ duration: 0.8, delay: 0.08, ease }}
+          className="mt-5 text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
         >
           {profile.name}
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-4 max-w-2xl text-xl text-muted sm:text-2xl"
+          transition={{ duration: 0.8, delay: 0.16, ease }}
+          className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl"
         >
-          <span className="gradient-text font-medium">{profile.title}</span>
-          {" — "}
           {profile.tagline}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="mt-10 flex flex-wrap items-center gap-4"
+          transition={{ duration: 0.8, delay: 0.24, ease }}
+          className="mt-9 flex flex-wrap items-center gap-3"
         >
-          <button
-            onClick={openChat}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-violet to-accent-cyan px-6 py-3 text-sm font-semibold text-background transition-transform hover:scale-105"
-          >
-            <Sparkles size={16} />
-            Ask about me
-          </button>
           <a
             href={profile.resumeUrl}
             download
-            className="inline-flex items-center gap-2 rounded-full border border-surface-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent-violet"
+            className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
           >
             <Download size={16} />
             Download resume
@@ -76,29 +68,55 @@ export default function Hero() {
             href={profile.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-surface-border px-6 py-3 text-sm font-medium transition-colors hover:border-accent-violet"
+            className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-brand hover:text-brand"
           >
-            <ExternalLink size={16} />
             LinkedIn
+            <ArrowUpRight size={16} />
+          </a>
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex items-center gap-2 px-2 py-3 text-sm font-medium text-muted transition-colors hover:text-brand"
+          >
+            {profile.email}
           </a>
         </motion.div>
       </div>
 
+      <motion.div
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.9, delay: 0.2, ease }}
+        style={{ y: photoY }}
+        className="relative md:col-span-5"
+      >
+        {/* offset accent block behind the photo */}
+        <div className="absolute -bottom-4 -left-4 h-full w-full rounded-lg bg-brand-tint md:-bottom-5 md:-left-5" />
+        <div className="relative overflow-hidden rounded-lg border border-line bg-surface">
+          <Image
+            src={profile.photo}
+            alt={`${profile.name}, headshot`}
+            width={801}
+            height={800}
+            priority
+            className="h-full w-full object-cover"
+          />
+        </div>
+      </motion.div>
+
       <motion.a
         href="#about"
-        aria-label="Scroll to about section"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted"
+        transition={{ delay: 1.1, duration: 0.6 }}
+        className="hidden items-center gap-2 text-xs text-muted transition-colors hover:text-brand md:col-span-12 md:inline-flex"
       >
         <motion.span
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-          className="block"
+          animate={{ y: [0, 5, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
         >
-          <ArrowDown size={20} />
+          <ArrowDown size={14} />
         </motion.span>
+        Scroll
       </motion.a>
     </section>
   );

@@ -3,7 +3,9 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
-import SkillsAndLinks from "@/components/SkillsAndLinks";
+import AskPanel from "@/components/AskPanel";
+import Skills from "@/components/Skills";
+import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
 
@@ -16,7 +18,9 @@ export default function Home() {
         <About />
         <Experience />
         <Projects />
-        <SkillsAndLinks />
+        <AskPanel />
+        <Skills />
+        <Contact />
       </main>
       <Footer />
       <ChatWidget />

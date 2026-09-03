@@ -12,8 +12,9 @@ A personal website to send to recruiters/hiring managers with:
 
 | Area | Decision |
 |---|---|
-| Visual style | Bold & modern — strong color/gradient accents, big type, more "designed" feel |
-| Motion | Tasteful animations (scroll-triggered fades/slides, hover states, smooth transitions) — not a showpiece, not bare either |
+| Visual style | **Revised 2026-09-03.** The first pass was dark with violet/cyan gradients — rejected as looking like generic AI-slop. Now: light warm paper background (`#faf9f7`), near-black text, one strong brand color (deep navy `#13456b`), Inter throughout, real headshot instead of abstract graphics, left-aligned asymmetric layout instead of centered text walls, short plain-language paragraphs with no buzzwords. |
+| Motion | Tasteful animations (scroll-triggered fades/slides, hover states, smooth transitions, subtle parallax on the hero photo, rules that draw themselves in under section labels) — not a showpiece, not bare either |
+| Imagery | Real photo only. Deliberately **no** stock clipart or illustration: random internet clipart carries licensing risk on a public site, and abstract graphics are exactly what the redesign brief was trying to get away from. Small line icons (lucide-react) carry the visual load instead. |
 | Framework | Next.js + React + TypeScript + Tailwind CSS + Framer Motion (see rationale below) |
 | Content editing | You're comfortable with light code / prompting Claude Code, but want content easy to touch — site copy and the chatbot's facts doc will live in plain Markdown/JSON files, not buried in components |
 | Chatbot grounding | Single context doc (not RAG) — one well-written facts/bio file gets stuffed into the system prompt on every request. Simpler, cheaper, easy to keep current |
@@ -139,6 +140,18 @@ This machine had neither Node.js nor Git installed at project start — both wer
 - [ ] **Domain decision** — go with `alexscavone.com`, another option from the shortlist above, or hold off until you've seen the live site?
 - [ ] **GitHub account** — needed before Step 9 (Vercel deploys from a GitHub repo). Let me know your GitHub username/handle once you've made one, or if you'd rather deploy straight from the CLI without GitHub for now.
 - [ ] Anything else you wanted pulled from claude.ai's memory — since I can't reach that from here, paste it directly and I'll add it to the content section above.
+
+## Redesign log — 2026-09-03
+
+First visual pass was rejected (dark theme, purple/cyan gradients, glowing accents). Rebuilt with:
+
+- **Light, calm palette** — warm off-white page, one navy brand color, no gradients anywhere.
+- **Real headshot** in the hero (`public/headshot.jpg`), with a subtle offset tint block and a light parallax drift on scroll.
+- **Left-aligned, asymmetric layout** — 12-column grids, side rails, quick-facts column beside the About text, dates column beside each job. No centered text blocks.
+- **Plainer copy** — buzzwords cut, paragraphs shortened to 2-3 sentences, bullets trimmed to the strongest few per role. Contact section now states plainly what he's looking for (summer 2027 internship).
+- **Inter** as the single typeface, replacing Space Grotesk + Geist.
+- **New interactive "Ask me anything" panel** mid-page with clickable example questions that open the chatbot pre-filled — the site's one live, playable feature.
+- Sections renamed for a more human read: "Projects" → "Work", plus a dedicated "Contact" section.
 
 ## Status
 

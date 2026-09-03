@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { MessageCircle, Send, X, Loader2 } from "lucide-react";
+import { Loader2, MessageSquare, Send, X } from "lucide-react";
 import profile from "@content/profile.json";
-import { OPEN_CHAT_EVENT } from "@/lib/chatEvents";
+import { OPEN_CHAT_EVENT, type OpenChatDetail } from "@/lib/chatEvents";
 
 type ChatMessage = {
   role: "user" | "assistant";
@@ -13,8 +13,8 @@ type ChatMessage = {
 
 const STARTER_PROMPTS = [
   "Does Alex have Excel experience?",
-  "What has Alex built with AI?",
-  "What is Alex studying?",
+  "What has he built with AI?",
+  "What is he studying?",
 ];
 
 export default function ChatWidget() {
@@ -23,26 +23,34 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
   const scrollRef = useRef<HTMLDivElement>(null);
+  // Mirrors of state so sendMessage never reads a stale closure when it's
+  // called from the global "open chat" event listener.
+  const messagesRef = useRef<ChatMessage[]>([]);
+  const loadingRef = useRef(false);
 
   useEffect(() => {
-    const handler = () => setOpen(true);
-    window.addEventListener(OPEN_CHAT_EVENT, handler);
-    return () => window.removeEventListener(OPEN_CHAT_EVENT, handler);
-  }, []);
+    messagesRef.current = messages;
+  }, [messages]);
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, loading]);
+    loadingRef.current = loading;
+  }, [loading]);
 
-  async function sendMessage(text: string) {
+  const sendMessage = useCallback(async (text: string) => {
     const trimmed = text.trim();
-    if (!trimmed || loading) return;
+    if (!trimmed || loadingRef.current) return;
 
     setError(null);
-    const nextMessages: ChatMessage[] = [...messages, { role: "user", content: trimmed }];
+    const nextMessages: ChatMessage[] = [
+      ...messagesRef.current,
+      { role: "user", content: trimmed },
+    ];
+    messagesRef.current = nextMessages;
     setMessages(nextMessages);
     setInput("");
+    loadingRef.current = true;
     setLoading(true);
 
     try {
@@ -76,58 +84,74 @@ export default function ChatWidget() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
+      loadingRef.current = false;
       setLoading(false);
     }
-  }
+  }, []);
+
+  useEffect(() => {
+    const handler = (event: Event) => {
+      setOpen(true);
+      const question = (event as CustomEvent<OpenChatDetail>).detail?.question;
+      if (question) void sendMessage(question);
+    };
+    window.addEventListener(OPEN_CHAT_EVENT, handler);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, handler);
+  }, [sendMessage]);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({
+      top: scrollRef.current.scrollHeight,
+      behavior: "smooth",
+    });
+  }, [messages, loading]);
 
   return (
     <>
       <motion.button
         onClick={() => setOpen((v) => !v)}
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 0.5, type: "spring" }}
-        aria-label="Open chat"
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-accent-violet to-accent-cyan text-background shadow-lg shadow-accent-violet/30 transition-transform hover:scale-105"
+        initial={{ scale: 0, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ delay: 0.8, type: "spring", stiffness: 260, damping: 20 }}
+        aria-label={open ? "Close chat" : "Open chat"}
+        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-lg shadow-brand/20 transition-colors hover:bg-brand-hover"
       >
-        {open ? <X size={22} /> : <MessageCircle size={22} />}
+        {open ? <X size={20} /> : <MessageSquare size={20} />}
       </motion.button>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.96 }}
-            transition={{ duration: 0.2 }}
-            className="fixed bottom-24 right-6 z-50 flex h-[32rem] w-[calc(100vw-3rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-surface-border bg-surface shadow-2xl"
+            exit={{ opacity: 0, y: 16, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-24 right-6 z-50 flex h-[30rem] w-[calc(100vw-3rem)] max-w-sm flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-2xl shadow-ink/10"
           >
-            <div className="flex items-center justify-between border-b border-surface-border px-4 py-3">
+            <div className="flex items-center justify-between border-b border-line px-5 py-4">
               <div>
-                <p className="font-display text-sm font-semibold">Ask about {profile.shortName}</p>
-                <p className="text-xs text-muted">Answers pulled from real background info</p>
+                <p className="text-sm font-semibold">Ask about {profile.shortName}</p>
+                <p className="mt-0.5 text-xs text-muted">Answers come from his own notes</p>
               </div>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close chat"
-                className="text-muted hover:text-foreground"
+                className="text-muted transition-colors hover:text-ink"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
               {messages.length === 0 && (
                 <div className="space-y-3">
-                  <p className="text-sm text-muted">
-                    Try asking something like:
-                  </p>
+                  <p className="text-sm text-muted">Try one of these:</p>
                   <div className="flex flex-col gap-2">
                     {STARTER_PROMPTS.map((prompt) => (
                       <button
                         key={prompt}
                         onClick={() => sendMessage(prompt)}
-                        className="rounded-xl border border-surface-border px-3 py-2 text-left text-xs text-muted transition-colors hover:border-accent-violet hover:text-foreground"
+                        className="rounded-md border border-line px-3 py-2.5 text-left text-sm transition-colors hover:border-brand hover:bg-brand-tint"
                       >
                         {prompt}
                       </button>
@@ -139,17 +163,17 @@ export default function ChatWidget() {
               {messages.map((message, i) => (
                 <div
                   key={i}
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                  className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed ${
                     message.role === "user"
-                      ? "ml-auto bg-gradient-to-r from-accent-violet to-accent-cyan text-background"
-                      : "bg-background text-foreground"
+                      ? "ml-auto bg-brand text-white"
+                      : "bg-brand-tint text-ink"
                   }`}
                 >
-                  {message.content || (loading && i === messages.length - 1 ? "…" : "")}
+                  {message.content || "…"}
                 </div>
               ))}
 
-              {loading && messages[messages.length - 1]?.role !== "assistant" && (
+              {loading && messages[messages.length - 1]?.role === "user" && (
                 <div className="flex items-center gap-2 text-xs text-muted">
                   <Loader2 size={14} className="animate-spin" />
                   Thinking…
@@ -157,7 +181,7 @@ export default function ChatWidget() {
               )}
 
               {error && (
-                <div className="rounded-xl border border-orange-500/30 bg-orange-500/10 px-3 py-2 text-xs text-accent-orange">
+                <div className="rounded-md border border-line bg-paper px-3 py-2 text-xs text-muted">
                   {error}
                 </div>
               )}
@@ -166,23 +190,23 @@ export default function ChatWidget() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                sendMessage(input);
+                void sendMessage(input);
               }}
-              className="flex items-center gap-2 border-t border-surface-border p-3"
+              className="flex items-center gap-2 border-t border-line p-3"
             >
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask a question…"
-                className="flex-1 rounded-full border border-surface-border bg-background px-4 py-2 text-sm text-foreground outline-none placeholder:text-muted focus:border-accent-violet"
+                className="flex-1 rounded-md border border-line bg-paper px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-muted focus:border-brand"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
                 aria-label="Send"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-accent-violet to-accent-cyan text-background disabled:opacity-40"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand text-white transition-colors hover:bg-brand-hover disabled:opacity-40"
               >
-                <Send size={16} />
+                <Send size={15} />
               </button>
             </form>
           </motion.div>

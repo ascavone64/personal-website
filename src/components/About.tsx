@@ -1,56 +1,36 @@
-import { GraduationCap } from "lucide-react";
 import profile from "@content/profile.json";
 import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
 
 export default function About() {
-  const { education } = profile;
-
   return (
-    <section id="about" className="mx-auto max-w-5xl px-6 py-24">
-      <Reveal>
-        <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-accent-cyan">
-          About
-        </h2>
-      </Reveal>
+    <section id="about" className="mx-auto max-w-6xl px-6 pb-20 pt-14 md:pb-28 md:pt-20">
+      <SectionHeading label="About" />
 
-      <Reveal delay={0.1} className="mt-4 max-w-3xl">
-        <p className="text-2xl leading-relaxed text-foreground sm:text-3xl">
-          I&apos;m an Information Systems & Business Analytics student who wants to stay
-          ahead of a field that&apos;s changing every semester — by actually building
-          with AI, not just reading about it. I&apos;ve used Claude to reorganize an
-          800-page knowledge base and prototype a working sales-intelligence tool inside
-          a real internship, alongside the SQL, Excel, and Looker work that&apos;s the
-          backbone of the job.
-        </p>
-      </Reveal>
-
-      <Reveal delay={0.2} className="mt-12">
-        <div className="gradient-border rounded-2xl bg-surface p-6 sm:p-8">
-          <div className="flex items-start gap-4">
-            <div className="rounded-xl bg-background p-3 text-accent-violet">
-              <GraduationCap size={22} />
-            </div>
-            <div>
-              <p className="font-medium text-foreground">{education.school}</p>
-              <p className="mt-1 text-sm text-muted">{education.degree}</p>
-              <p className="mt-1 text-sm text-muted">
-                Class of {education.classOf} &middot; GPA {education.gpa} &middot;{" "}
-                {education.honors}
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
+        <div className="md:col-span-7">
+          {profile.about.map((paragraph, i) => (
+            <Reveal key={i} delay={i * 0.1}>
+              <p className="mb-6 text-xl leading-relaxed tracking-tight sm:text-2xl">
+                {paragraph}
               </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {education.coursework.map((course) => (
-                  <span
-                    key={course}
-                    className="rounded-full border border-surface-border px-3 py-1 text-xs text-muted"
-                  >
-                    {course}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+            </Reveal>
+          ))}
         </div>
-      </Reveal>
+
+        <Reveal delay={0.2} className="md:col-span-4 md:col-start-9">
+          <dl className="space-y-5 border-l border-line pl-6">
+            {profile.quickFacts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                  {fact.label}
+                </dt>
+                <dd className="mt-1 text-sm leading-relaxed">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </div>
     </section>
   );
 }

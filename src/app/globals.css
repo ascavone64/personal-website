@@ -1,60 +1,68 @@
 @import "tailwindcss";
 
 :root {
-  --background: #08070c;
-  --foreground: #f5f3f7;
-  --muted: #a8a3b3;
-  --surface: #100e18;
-  --surface-border: #26212f;
-  --accent-violet: #8b5cf6;
-  --accent-cyan: #22d3ee;
-  --accent-orange: #fb923c;
+  --paper: #faf9f7;
+  --surface: #ffffff;
+  --ink: #191a1c;
+  --muted: #6a6a70;
+  --line: #e5e2dc;
+  --brand: #13456b;
+  --brand-hover: #0e3450;
+  --brand-tint: #eef3f8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
+  --color-paper: var(--paper);
   --color-surface: var(--surface);
-  --color-surface-border: var(--surface-border);
-  --color-accent-violet: var(--accent-violet);
-  --color-accent-cyan: var(--accent-cyan);
-  --color-accent-orange: var(--accent-orange);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-space-grotesk);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-tint: var(--brand-tint);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--accent-violet);
-  color: white;
+  background: var(--brand);
+  color: #fff;
 }
 
-.gradient-text {
-  background: linear-gradient(90deg, var(--accent-violet), var(--accent-cyan));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.gradient-border {
+/* Underline that draws in on hover — used for nav and text links */
+.link-underline {
   position: relative;
 }
 
-.gradient-border::before {
+.link-underline::after {
   content: "";
   position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, var(--accent-violet), var(--accent-cyan));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
