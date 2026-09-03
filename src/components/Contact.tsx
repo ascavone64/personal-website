@@ -11,11 +11,12 @@ export default function Contact() {
       <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-6">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Looking for a summer 2027 internship.
+            Looking for full-time roles starting summer 2027.
           </h2>
           <p className="mt-5 max-w-lg leading-relaxed text-muted">
-            If you&apos;re hiring for anything involving data, analytics, or putting AI
-            to work on real problems, I&apos;d like to hear about it.
+            Data, analytics, BI, or anything that needs someone who actually builds
+            with AI. Open to relocating. If that sounds like a role you&apos;re
+            hiring for, I&apos;d like to hear about it.
           </p>
         </Reveal>
 

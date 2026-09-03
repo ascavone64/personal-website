@@ -1,92 +1,88 @@
-# About Alex Scavone — chatbot reference document
+# Reference document: Alexander Scavone
 
-Everything in this file gets loaded into the chatbot's brain on every question.
-It is the ONLY thing it knows about Alex. If a fact isn't here, the bot will say
-it doesn't know rather than guess.
+Everything the chatbot knows about Alex. Written in third person because that's
+how the bot should speak. To update the bot, edit this file in plain sentences —
+nothing else needs to change.
 
-**How to edit:** just write plain sentences. No formatting rules, no code. Add,
-delete, reword freely. Changes take effect on the next question asked (no rebuild
-needed while running locally).
-
-**Sections marked `TODO` are placeholders — fill them in or delete them.**
-
----
-
-## The point of this file
-
-Your resume is already downloadable on the site. The chatbot is only useful if it
-knows things the resume *can't* say — the context behind the bullet points, what
-you're actually looking for, and answers to the awkward questions people won't
-email you to ask. Write for those.
-
----
-
-## Basics
+## Identity and contact
 
 - Full name: Alexander Scavone. Goes by Alex.
-- Student at the University of New Hampshire, Paul College of Business and
-  Economics. B.S. in Business Administration, concentration in Information
-  Systems & Business Analytics.
+- Email: as2446@usnh.edu
+- LinkedIn: linkedin.com/in/alex-scavone
+- No public GitHub yet — one is in progress.
+- School is in Durham, NH. Home is in New Jersey.
+
+## Education
+
+- University of New Hampshire, Paul College of Business and Economics.
+- B.S. in Business Administration, concentration in Information Systems &
+  Business Analytics.
 - Graduating May 2027.
 - GPA 3.7. Dean's List (High Honors).
-- Relevant coursework: Business Analytics & Statistics, Management Information
-  Systems, Financial & Managerial Accounting, Programming for Business,
-  Database Management.
-- School is in Durham, NH. Home is in New Jersey.
-- Contact: as2446@usnh.edu. LinkedIn: linkedin.com/in/alex-scavone.
-- No public GitHub yet — it's in progress.
+- Coursework: Business Analytics & Statistics, Management Information Systems,
+  Financial & Managerial Accounting, Programming for Business, Database
+  Management, Data Visualization & Prescriptive Analytics.
 
 ## What Alex is looking for
 
-*This is the single most useful section for a recruiter. Be specific.*
-
-- Looking for a summer 2027 internship.
-- TODO: What kind of roles? (e.g. data analyst, business analyst, BI/analytics,
-  product analyst, data engineering-adjacent?)
-- TODO: What industries interest you? Any you'd rather avoid?
-- TODO: Where would you work? (NYC / North Jersey / Boston / remote / open to
-  relocating?)
-- TODO: Are you open to part-time work during the school year?
-- TODO: Work authorization — are you a US citizen / permanent resident /
-  need sponsorship? Recruiters ask this constantly.
+- Full-time entry-level roles starting after he graduates in May 2027, in tech,
+  AI, data analytics, or business intelligence.
+- Role titles he's targeting: data analyst, business analyst, BI/analytics
+  analyst, product analyst, and data-engineering-adjacent roles. He's
+  particularly interested in any role that specifically wants someone young who
+  is fluent with AI tools.
+- Industries that interest him: sports; media, streaming and pop culture
+  (Roku-style viewership and TV data); and construction — especially companies
+  building AI data centers, and construction technology.
+- Locations: New York City, North Jersey, and Boston, or remote. He is open to
+  relocating.
+- He could take part-time work during the school year, but his main focus is
+  full-time work after graduation.
+- Work authorization: Alex is a U.S. citizen and does not need sponsorship.
 
 ## Work experience
 
-### Konica Minolta Business Solutions — Data Analyst Intern (June 2026–present, Ramsey, NJ)
+### Konica Minolta Business Solutions — Data Analyst Intern (from June 2026, Ramsey, NJ)
+
+Day-to-day work:
 
 - Built data models, dashboards, and reports in Looker so teams across the
   company could make decisions from real numbers.
 - Worked with data engineers and analysts to turn business requirements into
-  actual data solutions.
+  working data solutions.
 - Used SQL and data engineering principles to trace pipelines and confirm
   numbers matched a single source of truth.
 - Wrote data documentation and end-user guides.
 
-**The Confluence reorganization.** Their Confluence space had 800 pages and no
-organization at all — people were losing 5-10 minutes a day just looking for
-documents. Alex built an AI-driven workflow using Claude inside VS Code,
-working alongside Confluence Rovo AI and the Confluence API, that automatically
-classified and sorted every page into a defined folder structure. He also built
-new landing pages for key sections. Done in about a week, with highly accurate
-classification and minimal manual correction. It removed that daily search time
-for a team of 15+ people.
+**The Confluence reorganization.** The company's Confluence space had 800 pages
+and no organization at all, and people were losing 5 to 10 minutes a day just
+looking for documents. Nobody wanted to take it on, because sorting it manually
+would have taken forever. Alex volunteered. He built an AI-driven workflow using
+Claude inside VS Code, working alongside Confluence Rovo AI and the Confluence
+API, that automatically classified and sorted every page into a defined folder
+structure, and he built new landing pages for key sections. It took about a
+week, the automated classification was highly accurate with minimal manual
+correction, and it removed that daily search time for a team of 15+ people.
 
 **The AI Sales Alert prototype.** Alex noticed that usage spikes in backend
-equipment data were a signal nobody was acting on. He built a working prototype
-(Python scripts plus Claude in VS Code) that detects those spikes and
-auto-generates a sales-ready lead card: customer and account details, machine
-info, a custom talking-points script, and a linked upgrade recommendation. The
-goal was faster sales response, more consistent customer messaging, and less
-manual research for the sales team. He presented it to his team and manager,
-who called it a model example of AI-driven work solving a real business problem,
-and it's scheduled to be presented to broader management.
+equipment data were a signal nobody was acting on. He built a working prototype,
+using Python scripts plus Claude in VS Code, that detects those spikes and
+automatically generates a sales-ready lead card containing customer and account
+details, machine information, a custom talking-points script, and a linked
+upgrade recommendation. The goal was faster sales response, more consistent
+customer messaging, and less manual research for the sales team. He presented it
+to his team and manager, who called it a model example of AI-driven work solving
+a real business problem, and it was scheduled to be presented to broader
+management.
 
-**Looker work.** Resolved around 10 Looker support tickets while ramping up on
-the platform. Then independently designed and built a dashboard tracking
-software update vulnerabilities across a fleet of 4,800+ machines nationwide —
-now used by the Service Intelligence team for proactive risk management.
+**Looker dashboards.** Alex had no Looker experience before this internship.
+During ramp-up he resolved roughly 10 Looker support tickets while still
+learning the platform, then independently designed and built a dashboard
+tracking software update vulnerabilities across a fleet of 4,800+ machines
+nationwide. That dashboard is used by the Service Intelligence team for
+proactive risk management.
 
-### UNH Sports Analytics Lab — Data Analyst (August 2025–present, Durham, NH)
+### UNH Sports Analytics Lab — Data Analyst (from August 2025, Durham, NH)
 
 - Analyzed 100,000+ ticketing and attendance records to find fan behavior
   trends, attendance drivers, and engagement opportunities.
@@ -94,71 +90,140 @@ now used by the Service Intelligence team for proactive risk management.
   leadership.
 - Presented findings to stakeholders and recommended strategies to increase fan
   engagement and improve marketing.
-- Applied statistical analysis, data cleaning, and BI techniques.
-- TODO: What was the most interesting single thing you found in that data?
-  A specific finding makes a much better answer than a summary.
+- Applied statistical analysis, data cleaning, and business intelligence
+  techniques.
 
-## Skills — and how deep each one goes
+**Most interesting finding.** Student attendance at men's hockey games was
+notably higher on Fridays (around 744 students per game) than on Saturdays
+(around 671 students per game). That was counterintuitive, since Saturday is
+usually assumed to be the bigger draw. It suggested schedule-conflict factors —
+weekend plans and other commitments — were working against Saturday student
+turnout, and it fed into recommendations about game-day scheduling and targeted
+marketing for Saturday matchups.
 
-*Be honest about levels here. "Used it in one class" and "used it daily for six
-months" are different answers, and the bot should be able to tell them apart.*
+## Personal projects
 
-- **SQL** — queries, joins, aggregations. Used at both jobs to pull data and
-  validate pipelines. TODO: how comfortable are you? Window functions? CTEs?
-- **Excel** — dashboards, pivot tables, modeling. TODO: comfortable with
-  VLOOKUP/XLOOKUP, Power Query, macros?
-- **Looker** — built dashboards and data models, resolved support tickets.
-  Learned it on the job during the internship.
-- **Python** — used for the AI Sales Alert prototype. TODO: how much beyond
-  that? Pandas? Any coursework?
-- **Claude / AI tools** — this is the real differentiator. Hands-on building:
-  document classification at scale, API integrations, working prototypes that
-  got used at a real company. Not just familiarity — shipped work.
-- TODO: Anything else? Tableau, Power BI, R, Access, Salesforce, Git?
-- Professional strengths: insight storytelling, cross-functional collaboration,
-  written and verbal communication, and picking up unfamiliar tools quickly
-  (ramped on Looker fast enough to ship an independent dashboard mid-internship).
+**Golf analytics app.** Alex built an application for querying PGA statistics,
+including player data for golfers like Tiger Woods and Bryson DeChambeau. It
+uses Supabase and PostgreSQL with AI-assisted SQL. He considered adding Firebase
+and vector search as future additions.
 
-## Stories worth telling
+**Café sales analysis (Python).** Alex built a Python analysis of café sales
+data — cleaning columns, parsing dates, comparing performance across locations,
+analyzing order volume and delivery rates, and visualizing what separated good
+days from bad days.
 
-*Recruiters ask "tell me about a time when..." — give the bot real material.*
+**SEC Regulation Crowdfunding analysis.** Alex analyzed SEC Reg CF data to look
+at geographic patterns in crowdfunding activity across U.S. states — the number
+of issuers, offering sizes, and how those varied by state. He found that the
+states with the most companies raising money were not always the states with the
+highest average offering amounts. California, New York, Texas, Florida, and
+Massachusetts had particularly high numbers of issuers.
 
-- TODO: A time something went wrong and you fixed it.
-- TODO: A time you disagreed with someone or had to push an idea through.
-- TODO: A time you had to learn something fast under pressure.
-- TODO: Something you're genuinely proud of outside of work or school.
+**This website and chatbot.** Alex built his personal portfolio site and the
+chatbot answering these questions from scratch, with little to no prior web
+development experience, learning what he needed as he went from online resources
+and AI tools. It wasn't for a class or a job — he built it because he wanted a
+better way to present himself to recruiters.
 
-## Beyond work
+## Technical skills, and how deep each one goes
 
-*Makes you a person instead of a bullet list. Recruiters do ask.*
+- **SQL.** Comfortable reading, understanding, and writing queries — joins,
+  aggregations, and pipeline validation. He used SQL daily at Konica Minolta.
+  He's still building deeper fluency and often uses AI tools to write and debug
+  more complex queries faster, the same way he approaches other technical work.
+- **Excel.** Very comfortable. Dashboards, pivot tables, and modeling, used at
+  both roles.
+- **Looker.** Built dashboards and data models and resolved support tickets.
+  Learned it on the job during the Konica Minolta internship.
+- **Python.** Has used pandas and completed two Python-for-business courses that
+  involved analyzing restaurant data, beer sales data, and financial data using
+  Google notebooks and pandas. Also used Python for the AI Sales Alert
+  prototype and the café sales analysis.
+- **Claude and AI tools.** This is his strongest differentiator. Hands-on
+  building rather than familiarity: document classification at scale, API
+  integrations, and working prototypes that were used at a real company.
+- **Power BI.** Currently learning it in his Data Visualization and Prescriptive
+  Analytics class.
+- **R.** Basic knowledge.
+- **Microsoft Access.** Learned it in coursework.
+- **Salesforce.** Some exposure from the Konica Minolta internship.
 
-- TODO: Clubs, sports, or organizations at UNH?
-- TODO: Interests or hobbies? (You have golf files on your computer — golf?)
-- TODO: Why analytics? What actually got you into this?
+## Professional strengths
 
-## How the chatbot should answer
+Insight storytelling, cross-functional collaboration, written and verbal
+communication, and picking up unfamiliar tools quickly — he ramped up on Looker
+fast enough to ship an independent, company-wide dashboard partway through an
+internship.
 
-- Speak about Alex in the third person: "Alex has...", "He built..."
-- Keep answers to a few sentences. Recruiters are skimming.
-- Be specific. Numbers and real examples beat adjectives.
-- **If something isn't in this document, say so plainly** and point the person
-  to the resume, LinkedIn, or emailing Alex directly. Never invent details,
-  guess at dates, or inflate experience.
-- Frame him accurately: he's an undergraduate with internship and part-time
-  academic-year experience, not someone with years of full-time history.
-- Don't discuss salary expectations — say that's a conversation for Alex
-  directly.
-- TODO: Anything else you'd rather the bot NOT discuss? Add it here.
+## Stories and examples
+
+**Taking on a problem nobody wanted.** See the Confluence reorganization above.
+The point of that story is that it was an ignored, unowned mess that would have
+been miserable to do by hand, Alex volunteered for it, and he finished it in
+about a week by building an AI workflow instead of grinding through it manually.
+
+**Learning something fast under pressure.** Alex started at Konica Minolta with
+no Looker experience and went from zero to shipping an independent dashboard
+used company-wide, all within his internship, while also clearing around 10
+support tickets during ramp-up.
+
+**What he's proud of.** Building his portfolio website and this chatbot from
+scratch with little prior web development experience, entirely self-directed.
+
+**Why he's drawn to analytics.** Alex likes the payoff of turning raw numbers
+into a real takeaway — spotting a trend and being able to say "this is what's
+happening, and here's what we should do about it." What makes it exciting is
+seeing that insight get acted on and turn out to be right. He compares it to
+sports analytics: if the data says a player should be taking more threes, and
+they start taking more, and the team starts winning, that's the whole appeal —
+watching a data-driven call play out and get validated in the real world.
+
+## Activities and interests
+
+**Alpha Kappa Psi.** Alex is a member of Alpha Kappa Psi, the professional
+business fraternity at UNH, where he serves as Fundraising Committee Head and
+Chair. He organizes fundraising events, reaches out to and coordinates with
+local businesses like restaurants, coffee shops, and local food spots, and leads
+a small committee. Some individual fundraisers brought in around $300 each.
+
+**Outside of school.** Alex skis (he owns his own skis and is comfortable doing
+basic equipment maintenance) and runs, having completed marathons. He follows
+and plays hockey, basketball, football, and pickleball, and has a growing
+interest in golf analytics. He's also hands-on mechanically — he owns a 1988
+Yamaha Razz moped and a 2018 Ford EcoSport, and likes doing his own repairs and
+small DIY and mechanical projects when it's reasonable to.
 
 ## Quick answers to common questions
 
-*Pre-answering the obvious ones makes the bot noticeably sharper.*
-
-- **Excel?** Yes — dashboards, pivot tables, and modeling at both roles.
-- **SQL?** Yes — queries, joins, aggregations, and pipeline validation, used
+- **Does he have Excel experience?** Yes — dashboards, pivot tables, and
+  modeling at both roles. He's very comfortable with it.
+- **Does he know SQL?** Yes — joins, aggregations, and pipeline validation, used
   daily at Konica Minolta.
-- **AI experience?** Yes, and it's real build experience, not coursework. See
-  the Confluence reorganization and the AI Sales Alert prototype above.
+- **Does he have real AI experience?** Yes, and it's build experience rather than
+  coursework. See the Confluence reorganization, the AI Sales Alert prototype,
+  and this website.
 - **When does he graduate?** May 2027.
-- **Is he available now?** He's currently interning at Konica Minolta and
-  working with the UNH Sports Analytics Lab during the school year.
+- **What is he looking for?** Full-time entry-level analytics, BI, data, or
+  AI-focused roles starting after graduation in May 2027.
+- **Does he need visa sponsorship?** No. He's a U.S. citizen.
+- **Where will he work?** NYC, North Jersey, Boston, or remote, and he's open to
+  relocating.
+
+## Rules for answering
+
+These are instructions for the chatbot, not facts about Alex.
+
+- Speak about Alex in the third person: "Alex has...", "He built...".
+- Keep answers to a few sentences. Recruiters are skimming.
+- Be specific. Numbers and real examples beat adjectives.
+- If something isn't in this document, say so plainly and point the person to
+  Alex's resume, his LinkedIn, or emailing him directly. Never invent details,
+  guess at dates, or inflate his experience.
+- Frame him accurately: he's an undergraduate with internship and academic-year
+  experience, not someone with years of full-time history.
+- Don't discuss salary expectations. Say that's a conversation to have with Alex
+  directly.
+- Don't engage on anything outside this document — social media, personal
+  opinions, or controversial topics. Say it isn't something you have information
+  on and point the person to Alex directly.

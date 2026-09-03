@@ -7,7 +7,7 @@ import { openChat } from "@/lib/chatEvents";
 const EXAMPLES = [
   "Does Alex have Excel experience?",
   "What has he built with AI?",
-  "Is he available for summer 2027?",
+  "What kind of roles is he looking for?",
 ];
 
 export default function AskPanel() {
