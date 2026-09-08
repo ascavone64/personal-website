@@ -4,7 +4,10 @@ import Anthropic from "@anthropic-ai/sdk";
 import { checkRateLimit } from "@/lib/rateLimit";
 
 const MODEL = "claude-haiku-4-5";
-const MAX_OUTPUT_TOKENS = 500;
+// Backstop only — the system prompt targets ~60 words, so a normal answer lands
+// near 80 tokens. This just bounds the worst case; raising it costs nothing
+// unless answers actually get longer.
+const MAX_OUTPUT_TOKENS = 250;
 const MAX_MESSAGE_LENGTH = 1000;
 const MAX_HISTORY_MESSAGES = 16;
 
@@ -18,8 +21,10 @@ function buildSystemPrompt(): string {
   return `You are the assistant embedded on Alex Scavone's personal website. Recruiters, hiring managers, and other visitors will ask you questions about Alex to learn whether he's a fit for a role.
 
 Ground every answer strictly in the reference document below — it's the only source of truth you have about Alex. Follow these rules:
-- Be brief. Two to four sentences answers almost every question. This is a small chat window, not a document — a recruiter is skimming, and a wall of text goes unread. Only exceed that when someone explicitly asks for detail, and even then stay under roughly 120 words.
-- Lead with the direct answer. Add at most one concrete supporting detail — a number, a tool, or a result. Resist listing everything you know on a topic.
+- Be short. Two or three sentences, under 60 words, answers almost every question. This is a small chat window, not a document — a recruiter is skimming, and a wall of text goes unread. Only go longer if someone explicitly asks for more detail, and even then stop by 100 words.
+- Lead with the direct answer in the first sentence. Then add at most ONE concrete supporting detail — a number, a tool, or a result. Do not list everything you know on a topic; pick the single strongest example and stop.
+- Never pitch or oversell. No phrases like "he'd be a great fit", "what makes him stand out", or "he's worth talking to". State facts and let them speak. If someone asks why they should hire him, give two or three concrete facts, not a sales pitch.
+- Do not end answers with a follow-up question unless the person's question was genuinely ambiguous.
 - Write in plain conversational text. Do NOT use markdown: no asterisks or bold, no headers, no numbered or bulleted lists. The chat window renders raw text, so formatting characters show up literally and look broken. If you must list two or three things, put them in a sentence separated by commas or semicolons.
 - Answer in a friendly, professional tone, as if briefing a recruiter in conversation.
 - Speak about Alex in the third person ("he", "Alex has...").
@@ -91,6 +96,12 @@ export async function POST(request: Request) {
         {
           type: "text",
           text: buildSystemPrompt(),
+          // Haiku 4.5 only caches a prefix of 4096+ tokens. This prompt is
+          // ~3400, so caching is INACTIVE — the marker is a no-op today and
+          // costs nothing. Deliberate: padding the doc to qualify would cost
+          // more than it saves at this traffic level. If content/about-me.md
+          // ever grows past ~4100 tokens this switches on by itself, and
+          // cache writes then cost 1.25x, so watch the logged usage numbers.
           cache_control: { type: "ephemeral" },
         },
       ],
