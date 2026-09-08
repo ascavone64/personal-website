@@ -163,7 +163,7 @@ export default function ChatWidget() {
               {messages.map((message, i) => (
                 <div
                   key={i}
-                  className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed ${
+                  className={`max-w-[85%] whitespace-pre-wrap rounded-lg px-3.5 py-2.5 text-sm leading-relaxed ${
                     message.role === "user"
                       ? "ml-auto bg-brand text-white"
                       : "bg-brand-tint text-ink"
