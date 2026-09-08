@@ -18,6 +18,8 @@ nothing else needs to change.
 - B.S. in Business Administration, concentration in Information Systems &
   Business Analytics.
 - Graduating May 2027.
+- Class year: he is a senior during the 2026-27 academic year, his final year.
+  Never guess or infer his class year — state only what is written here.
 - GPA 3.7. Dean's List (High Honors).
 - Coursework: Business Analytics & Statistics, Management Information Systems,
   Financial & Managerial Accounting, Programming for Business, Database
