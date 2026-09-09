@@ -114,9 +114,19 @@ export default function ChatWidget() {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.8, type: "spring", stiffness: 260, damping: 20 }}
         aria-label={open ? "Close chat" : "Open chat"}
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-lg shadow-brand/20 transition-colors hover:bg-brand-hover"
+        className={`fixed bottom-6 right-6 z-50 flex h-14 items-center justify-center gap-2.5 rounded-full bg-brand text-white shadow-lg shadow-brand/20 transition-colors hover:bg-brand-hover ${
+          open ? "w-14" : "w-14 sm:w-auto sm:px-6"
+        }`}
       >
-        {open ? <X size={20} /> : <MessageSquare size={20} />}
+        {open ? (
+          <X size={20} />
+        ) : (
+          <>
+            <MessageSquare size={20} />
+            {/* Label only from sm up — on phones the circle keeps the corner clear */}
+            <span className="hidden text-sm font-medium sm:inline">Ask me anything</span>
+          </>
+        )}
       </motion.button>
 
       <AnimatePresence>
