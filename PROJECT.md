@@ -124,9 +124,9 @@ Working through these in order. Check off as completed; each step should leave t
 - [x] **Step 6 — Chatbot backend.** `src/app/api/chat/route.ts` — Claude Haiku 4.5, system prompt built from `content/about-me.md` with `cache_control: ephemeral`, per-IP in-memory rate limit (`src/lib/rateLimit.ts`, 30 req/hr — see its doc comment on serverless limitations), `max_tokens` capped at 500, streaming response.
 - [x] **Step 7 — Chatbot UI.** `src/components/ChatWidget.tsx` — floating launcher, streams tokens in as they arrive, starter prompts, error state. Hero's "Ask about me" button opens it too.
 - [x] **Step 8 — Local QA.** Type-check, lint, and production build all pass. Verified visually with a scripted Playwright pass (desktop + mobile viewports, chat widget open/send flow) — no console errors, all sections render as designed. The one bug it caught (a lint rule flagging mutation of a streaming-response accumulator in `ChatWidget.tsx`) was fixed. Still can't test real chatbot answers — `ANTHROPIC_API_KEY` in `.env.local` is empty, see Open Items.
-- [ ] **Step 9 — Deploy.** Push to GitHub, connect to Vercel, set `ANTHROPIC_API_KEY` env var, confirm production build works.
-- [ ] **Step 10 — Domain.** Buy chosen domain, point DNS at Vercel, verify HTTPS.
-- [ ] **Step 11 — Iterate.** Add GitHub link once it exists, swap in real headshot, tune copy, add more projects.
+- [x] **Step 9 — Deploy.** Live at **https://personal-website-delta-lyart-38.vercel.app**. Repo at **github.com/ascavone64/personal-website** (public), Vercel deploys from `main` on every push. `ANTHROPIC_API_KEY` set as a Vercel environment variable. Verified in production: page, `/icon`, `/opengraph-image`, `/resume.pdf` all 200, and the chatbot answers correctly — which confirmed the `outputFileTracingIncludes` fix, since that failure would only ever have appeared in production.
+- [ ] **Step 10 — Domain.** Buy `alexscavone.com`, add it in Vercel under Settings → Domains, paste the DNS records at the registrar. **Then set `NEXT_PUBLIC_SITE_URL` to the new domain in Vercel** so the share card points at it.
+- [ ] **Step 11 — Iterate.** Add the GitHub link to `content/profile.json` (the Contact section renders the button automatically once `github` is non-null), add a chart to the featured Fan Engagement card, add the PGA golf app as a project.
 
 ## Environment Notes
 
@@ -134,12 +134,18 @@ This machine had neither Node.js nor Git installed at project start — both wer
 
 ## Open Items — Need From You
 
-- [ ] **`ANTHROPIC_API_KEY`** — `.env.local` has an empty placeholder. Get a key from [console.anthropic.com](https://console.anthropic.com) (API Keys section) and paste it into `.env.local` as `ANTHROPIC_API_KEY=sk-ant-...` so we can actually test the chatbot's answers locally. This also needs to be set as an env var on Vercel at deploy time (Step 9).
-- [ ] **Public contact info** — currently using `as2446@usnh.edu` as the public "Email me" link (your school address). Prefer `ascavone64@gmail.com` instead, both, or a contact form? Phone number is not shown on the site (resume-only), confirm that's right.
-- [ ] **Headshot/photo** — hero is currently text-only. Send a photo whenever it's ready and I'll add it.
-- [ ] **Domain decision** — go with `alexscavone.com`, another option from the shortlist above, or hold off until you've seen the live site?
-- [ ] **GitHub account** — needed before Step 9 (Vercel deploys from a GitHub repo). Let me know your GitHub username/handle once you've made one, or if you'd rather deploy straight from the CLI without GitHub for now.
-- [ ] Anything else you wanted pulled from claude.ai's memory — since I can't reach that from here, paste it directly and I'll add it to the content section above.
+- [ ] **Buy the domain.** `alexscavone.com` is the recommendation. After adding it in Vercel, set `NEXT_PUBLIC_SITE_URL` to it so the share card image resolves there.
+- [ ] **Link the GitHub profile.** The account exists now (`ascavone64`) and the repo for this site is public. Set `"github"` in `content/profile.json` and the Contact section picks it up automatically. Worth doing — the repo is evidence for the chatbot project already featured in the Work section.
+- [ ] **Class year goes stale.** `content/about-me.md` states he is a senior in the 2026-27 academic year. That line needs updating after May 2027, or the chatbot will keep saying "senior" indefinitely.
+- [ ] **Public contact info** — currently `as2446@usnh.edu` (school address). Switch to `ascavone64@gmail.com` after graduation, since school addresses are usually deactivated.
+- [ ] **Phone number.** Not on the site, but it *is* on `public/resume.pdf`, which anyone can download. If that's not wanted, make a web version of the resume without it.
+- [ ] **Excel "modeling".** The chatbot has twice described it as "financial models," which is its own inference. Specify what kind of modeling in `content/about-me.md` to pin it down.
+
+### Done
+
+- ~~API key~~ — set locally in `.env.local` and in Vercel.
+- ~~Headshot~~ — `public/headshot.jpg`, in the hero.
+- ~~GitHub account~~ — `ascavone64`, repo public and wired to Vercel.
 
 ## Redesign log — 2026-09-03
 
@@ -153,6 +159,16 @@ First visual pass was rejected (dark theme, purple/cyan gradients, glowing accen
 - **New interactive "Ask me anything" panel** mid-page with clickable example questions that open the chatbot pre-filled — the site's one live, playable feature.
 - Sections renamed for a more human read: "Projects" → "Work", plus a dedicated "Contact" section.
 
+## Chatbot behaviour and cost — measured, not estimated
+
+- **Model:** Claude Haiku 4.5. **Measured cost: $0.0040 per question**, about $0.40 per 100. Input is ~88% of that and is fixed by document size, so output tuning is near its floor. Realistic traffic of 50-200 questions a month is $0.20-$0.80.
+- **Prompt caching is deliberately OFF.** Haiku 4.5 only caches a prefix of 4096+ tokens and this system prompt is ~3563. Padding the document to qualify would cost more than it saves at this traffic level. Sonnet 5 *would* cache (1024 minimum) but only wins if visitors ask 4+ questions per visit; single-question visits dominate on a personal site, so Haiku stays. Documented in `route.ts`.
+- **Answer length** is enforced twice: in the system prompt, and again at the end of `content/about-me.md`. The trailing copy matters more — it is the last thing read before generating, and strengthening it moved answer length far more than editing the system prompt did. Broad questions land at ~90 words, factual ones at ~30.
+- **Rate limiting** is production-only. Local requests carry no `x-forwarded-for`, so browser and test traffic shared one bucket and 30 requests locked out the chatbot for an hour.
+- **Verified behaviour:** declines undocumented topics rather than guessing, deflects salary, refuses prompt-injection attempts, and finds obscure details. The one real error found in testing was inferring "junior" from the graduation date; fixed by stating the class year explicitly.
+
 ## Status
 
-Steps 1-8 done: project scaffolded, content written, dark bold-and-modern design built, chatbot backend + UI wired up, verified visually with no console errors (desktop + mobile), committed to a local git repo. Blocked on an Anthropic API key to verify real chatbot answers before deploying. Next: get the key, do a real Q&A test pass, then move to Step 9 (deploy).
+**Live and working.** The site is deployed, the chatbot answers in production, the share card renders, and updates ship automatically on every push to `main`.
+
+Remaining work is optional polish plus the custom domain — see Open Items and Step 10. Nothing is blocking.
