@@ -107,10 +107,11 @@ marketing for Saturday matchups.
 
 ## Personal projects
 
-**Golf analytics app.** Alex built an application for querying PGA statistics,
-including player data for golfers like Tiger Woods and Bryson DeChambeau. It
-uses Supabase and PostgreSQL with AI-assisted SQL. He considered adding Firebase
-and vector search as future additions.
+**PGA statistics app.** Alex built an application for querying PGA player
+statistics, including data for golfers like Tiger Woods and Bryson DeChambeau.
+It runs on Supabase (PostgreSQL) and uses Google AI Studio for AI-assisted SQL
+to generate and debug queries. He considered adding Firebase and vector search
+as future additions.
 
 **Café sales analysis (Python).** Alex built a Python analysis of café sales
 data — cleaning columns, parsing dates, comparing performance across locations,
