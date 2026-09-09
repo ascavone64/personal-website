@@ -15,10 +15,10 @@ export default function Home() {
       <Nav />
       <main className="flex-1">
         <Hero />
+        <AskPanel />
         <About />
         <Experience />
         <Projects />
-        <AskPanel />
         <Skills />
         <Contact />
       </main>

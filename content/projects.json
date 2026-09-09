@@ -1,7 +1,15 @@
 [
   {
-    "name": "AI Sales Alert Prototype",
+    "name": "Fan Engagement Analysis",
     "featured": true,
+    "description": "Analyzed 100,000+ ticketing and attendance records for UNH Athletics to work out what actually gets students into the seats — not what everyone assumed did.",
+    "impact": "Students turned out more on Fridays (~744 per game) than Saturdays (~671), the opposite of the assumption the schedule was built on. The finding went to athletic department leadership and fed into game-day scheduling and how Saturday matchups get marketed.",
+    "tags": ["SQL", "Data Visualization", "Statistical Analysis"],
+    "link": null
+  },
+  {
+    "name": "AI Sales Alert Prototype",
+    "featured": false,
     "description": "A working prototype that watches equipment usage data for spikes, then writes the sales team a lead card — account details, machine info, talking points, and an upgrade to suggest.",
     "impact": "Presented to senior management at my final internship presentation as an example of AI solving a real business problem.",
     "tags": ["Python", "Claude", "Sales Intelligence"],
@@ -16,19 +24,11 @@
     "link": null
   },
   {
-    "name": "Fleet Vulnerability Dashboard",
+    "name": "This Site's AI Chatbot",
     "featured": false,
-    "description": "A Looker dashboard tracking which machines across a 4,800+ unit fleet are behind on software updates.",
-    "impact": "Used by the Service Intelligence team to catch risks before they become tickets.",
-    "tags": ["Looker", "SQL", "Dashboards"],
-    "link": null
-  },
-  {
-    "name": "Fan Engagement Analysis",
-    "featured": false,
-    "description": "Went through 100,000+ ticketing records for UNH Athletics to find out what actually brings students to games.",
-    "impact": "Recommendations shaped how the department markets games.",
-    "tags": ["SQL", "Data Visualization", "Statistics"],
+    "description": "The chatbot on this page. It answers questions about my background from a document I maintain, streaming replies in real time. Built with Next.js and the Claude API, with no prior web development experience.",
+    "impact": "Built to admit what it doesn't know instead of guessing, with rate limiting and capped response length. Runs at about a tenth of a cent per question.",
+    "tags": ["Next.js", "Claude API", "TypeScript"],
     "link": null
   }
 ]
