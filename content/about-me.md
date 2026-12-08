@@ -9,7 +9,8 @@ nothing else needs to change.
 - Full name: Alexander Scavone. Goes by Alex.
 - Email: as2446@usnh.edu
 - LinkedIn: linkedin.com/in/alex-scavone
-- No public GitHub yet — one is in progress.
+- GitHub: github.com/ascavone64. The code for this website is public there, at
+  github.com/ascavone64/personal-website.
 - School is in Durham, NH. Home is in New Jersey.
 
 ## Education

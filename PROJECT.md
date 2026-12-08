@@ -137,7 +137,7 @@ This machine had neither Node.js nor Git installed at project start — both wer
 ## Open Items — Need From You
 
 - [ ] **Confirm `NEXT_PUBLIC_SITE_URL`** is set to `https://alexscavone.com` in Vercel and that a redeploy has run since. It must be type **Config**, not Secret — the `NEXT_PUBLIC_` prefix means Next.js ships the value to the browser by design, so Vercel rejects marking it secret. Until this is set and rebuilt, the share card image URL still points at the old `.vercel.app` host.
-- [ ] **Link the GitHub profile.** The account exists now (`ascavone64`) and the repo for this site is public. Set `"github"` in `content/profile.json` and the Contact section picks it up automatically. Worth doing — the repo is evidence for the chatbot project already featured in the Work section.
+- [x] **Link the GitHub profile.** `"github"` is set in `content/profile.json` and the Contact section shows a GitHub button when it is set. Worth doing — the repo is evidence for the chatbot project already featured in the Work section.
 - [ ] **Class year goes stale.** `content/about-me.md` states he is a senior in the 2026-27 academic year. That line needs updating after May 2027, or the chatbot will keep saying "senior" indefinitely.
 - [ ] **Public contact info** — currently `as2446@usnh.edu` (school address). Switch to a personal address after graduation, since school addresses are usually deactivated.
 - [x] **Phone number.** Not on the site. `public/resume.pdf` is a web version without it.
