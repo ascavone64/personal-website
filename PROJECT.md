@@ -30,8 +30,8 @@ Source: resume (`Alexander Scavone Resume (37).pdf`) + `KM Internship Highlights
 
 **Basics**
 - Name: Alexander (Alex) Scavone
-- Email: as2446@usnh.edu (resume) / ascavone64@gmail.com (personal — confirm which you want public)
-- Phone: (201) 788-8235 — confirm if this should be public on the site (probably not; fine for resume PDF only)
+- Email: as2446@usnh.edu
+- Phone: kept off the site and the web resume
 - LinkedIn: [linkedin.com/in/alex-scavone](https://www.linkedin.com/in/alex-scavone/)
 - GitHub: none yet — will add later
 - Positioning: Information Systems & Business Analytics student who wants to stay ahead of the curve by actively using AI tools, not just studying about them
@@ -132,15 +132,15 @@ Working through these in order. Check off as completed; each step should leave t
 
 ## Environment Notes
 
-This machine had neither Node.js nor Git installed at project start — both were installed via `winget` during Step 1/8 (`OpenJS.NodeJS.LTS` → Node 24.19.0, `Git.Git` → 2.55.0). Local git identity was set to `Alexander Scavone` / `ascavone64@gmail.com` (change with `git config --global user.email` if you'd rather use your school address or a GitHub-specific one before pushing anywhere public).
+This machine had neither Node.js nor Git installed at project start — both were installed via `winget` during Step 1/8 (`OpenJS.NodeJS.LTS` → Node 24.19.0, `Git.Git` → 2.55.0). Local git identity was set to `Alexander Scavone`.
 
 ## Open Items — Need From You
 
 - [ ] **Confirm `NEXT_PUBLIC_SITE_URL`** is set to `https://alexscavone.com` in Vercel and that a redeploy has run since. It must be type **Config**, not Secret — the `NEXT_PUBLIC_` prefix means Next.js ships the value to the browser by design, so Vercel rejects marking it secret. Until this is set and rebuilt, the share card image URL still points at the old `.vercel.app` host.
 - [ ] **Link the GitHub profile.** The account exists now (`ascavone64`) and the repo for this site is public. Set `"github"` in `content/profile.json` and the Contact section picks it up automatically. Worth doing — the repo is evidence for the chatbot project already featured in the Work section.
 - [ ] **Class year goes stale.** `content/about-me.md` states he is a senior in the 2026-27 academic year. That line needs updating after May 2027, or the chatbot will keep saying "senior" indefinitely.
-- [ ] **Public contact info** — currently `as2446@usnh.edu` (school address). Switch to `ascavone64@gmail.com` after graduation, since school addresses are usually deactivated.
-- [ ] **Phone number.** Not on the site, but it *is* on `public/resume.pdf`, which anyone can download. If that's not wanted, make a web version of the resume without it.
+- [ ] **Public contact info** — currently `as2446@usnh.edu` (school address). Switch to a personal address after graduation, since school addresses are usually deactivated.
+- [x] **Phone number.** Not on the site. `public/resume.pdf` is a web version without it.
 - [ ] **Excel "modeling".** The chatbot has twice described it as "financial models," which is its own inference. Specify what kind of modeling in `content/about-me.md` to pin it down.
 
 ### Done
