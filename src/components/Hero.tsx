@@ -73,6 +73,17 @@ export default function Hero() {
             LinkedIn
             <ArrowUpRight size={16} />
           </a>
+          {profile.github && (
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-brand hover:text-brand"
+            >
+              GitHub
+              <ArrowUpRight size={16} />
+            </a>
+          )}
           <a
             href={`mailto:${profile.email}`}
             className="inline-flex items-center gap-2 px-2 py-3 text-sm font-medium text-muted transition-colors hover:text-brand"
