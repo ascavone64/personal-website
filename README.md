@@ -57,7 +57,7 @@ Site text lives in `content/`, separate from the components, so updating the sit
 - **Rate limiting only runs in production.** Local requests have no `x-forwarded-for` header, so all local testing shared one bucket and locked itself out after 30 requests.
 - **Design.** The first version was dark with purple and cyan gradients and looked like a generic AI template. I rebuilt it with a light background, a single navy accent color, a real photo, and plain, short copy.
 
-[`PROJECT.md`](PROJECT.md) has the full build log and decision history.
+[`docs/PROJECT.md`](docs/PROJECT.md) has the full build log and decision history.
 
 ## Run it locally
 

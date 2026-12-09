@@ -8,7 +8,7 @@ Tailwind v4 + Framer Motion, deployed on Vercel.
 
 **Live:** https://alexscavone.com · **Repo:** github.com/ascavone64/personal-website
 
-`PROJECT.md` is the full history and decision log. Read it before making
+`docs/PROJECT.md` is the full history and decision log. Read it before making
 architectural changes; it records what was already tried and why.
 
 ## Commands
